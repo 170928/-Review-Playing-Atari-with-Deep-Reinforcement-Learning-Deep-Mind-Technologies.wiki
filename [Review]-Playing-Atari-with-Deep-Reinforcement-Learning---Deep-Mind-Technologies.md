@@ -92,6 +92,17 @@ Off-policy에서 "experience replay"가 이루어지며, 이는 sample을 생산
 > 이는 CNN 2D 구조를 활용하므로 input의 square 형태에 효과적인 적용을 위해서 84x84 형태로 input을 변형하였다고 합니다.  
 Algorithm 1의 phi function은 게임의 최근 "4 frame"을 위의 preprocessing을 적용합니다. 그리고 Q-function의 input으로 만들기 위해서 변환된 "4 frame"들을 쌓아 버립니다 (stacked).  
 
+model은 separate output unit (각각의 action에 대응) 을 가지게 하며, 단지 state 정보만이 neural network의 input으로 들어가도록 합니다. 그러므로, neural network의 output은 input state에 대응되는 action들에 대응되는 "predicted Q-value"가 됩니다.  
+이 구조의 장점은, forward pass 가 단지 한번 (single) 로 이루어지는 것만으로도 모든 action에 대해서 Q-value를 계산할 수 있다는 것입니다.  
+
+## Model Structure
+1. input data : 84x84x4 image  
+2. convolve 16 8x8 filters with stride 4 , ReLU를 activation function으로 사용  
+3. convolve 32 4x4 filters with stride 2 , ReLU 사용  
+4. 256 개의 unit으로 이루어진 fully-connected layer , ReLU 사용  
+5. output layer는 action 수만큼의 unit의 output을 가진 fully-connected layer  
+
+## Training and Stability
 
 
 
