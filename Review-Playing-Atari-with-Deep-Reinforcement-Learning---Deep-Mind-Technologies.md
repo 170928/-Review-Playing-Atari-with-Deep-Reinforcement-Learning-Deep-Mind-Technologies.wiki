@@ -68,7 +68,25 @@ Q-network는 iteration i 마다 변화하는 loss function ![image](https://user
 2. off-policy : greedy strategy 에 대해서 학습하며, state space의 충분한 탐색을 보장하는 "behavior distribution"을 따라서 학습한다고 가정합니다.  
 
 ## Deep Reinforcement Learning
-Tesauro's TD-Gammon architecture가 이 논문에서 제안하는 구조의 시작 점이 되었다.
+Tesauro's TD-Gammon architecture가 이 논문에서 제안하는 구조의 시작 점이 되었습니다. TD-Gammon은 value function을 평가하는 network의 parameter들을 업데이트하며, on-policy sample를 사용하여 학습합니다.  
+TD-Gammon과 on-policy 와 다르게, 이 논문에서 제시하는 알고리즘은 "experience replay"라 불리는 방법을 사용합니다.   
+episode라 불리는 데이터 e(t) = (s(t), a(t), r(t), s(t+1)) 를 agent의 experience로써 "replay memory"에 저장해둡니다.   
+Q-learning의 update (minibatch update) 시에 "replay memory"에서 random하게 episode를 가져와서 학습을 수행합니다.  
+Sampling된 episode를 기반으로 "e-greedy policy"를 적용합니다.  
+위의 deep q-learning 알고리즘은 몇가지 장점을 가집니다.  
+1. 각각의 experience는 여러번 학습과정에서 사용됩니다. 이는 데이터의 효율성을 증가시킵니다.    
+2. 연속적으로 발생하는 experience sample들만으로 학습을 하는것은 비효율 적입니다. 이는 연속으로 발생하는 sample들 간의 "Correlation"이 높기 때문입니다. randomizing sample 방법을 통해서 이러한 experience data간의 correlation을 학습 과정에서 줄이고 업데이트의 variance를 줄입니다.  
+> 연속된 sample은 유사한 데이터만 발생되기 때문..  
+3. on-policy 를 따라서 학습이 이루어질 때, current parameter들은 학습이 이루어진 후에 next data sample들을 결정하게 됩니다.  
+> 예를들어, maximizing action이 left인 경우 training sample은 left-action에 의해 나오는 결과들로 주로 이루어질 것입니다. 만약 action이 right로 중간에 변한다면, 그때 training sample distribution 역시 변하게 될 것입니다. 이는 원하지 않는 feedback loop를 증가시킵니다. 그리고 local minimum과 같은 문제를 발생시킵니다.  
+
+그러므로, "replay memory"를 통한 학습 방법을 통해서, "behavior distribution"이 이전의 state를 기준으로 평균적으로 생성하게 되어 학습 과정을 smooth하게 만듭니다. 그리고, parameter들의 발산과 학습 과정에서의 잦은 변화를 줄입니다.  
+
+Off-policy에서 "experience replay"가 이루어지며, 이는 sample을 생산해내는 parameter와 current parameter가 다른 것을 의미합니다.  
+
+## Preprocessing and Model Architecture
+
+
 
 
 
