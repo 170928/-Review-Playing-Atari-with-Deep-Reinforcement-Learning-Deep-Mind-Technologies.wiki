@@ -58,6 +58,16 @@ optimal action-value function은 "Bellman equation"을 따릅니다.
 
 Q-network는 iteration i 마다 변화하는 loss function ![image](https://user-images.githubusercontent.com/40893452/44392470-368c9000-a56d-11e8-9329-e662afe2176a.png)의 sequence 를 최소화 하는 방향으로 학습이 진행됩니다.  
 ![image](https://user-images.githubusercontent.com/40893452/44392493-4b692380-a56d-11e8-9fc5-029ae520b619.png)  
+이때, ![image](https://user-images.githubusercontent.com/40893452/44392538-68055b80-a56d-11e8-88af-c2eb203c7b2e.png)는 iteration i 에서의 target을 의미하며, p(s,a)는 "behavior distribution"이라고 불리는 action a가 sequence s에서 발생할 probability distribution 입니다.  
+
+이전 iteration i-1에서 parameter들은 training 과정에서 고정됩니다. target은 network weight에 의해서 영향을 받는 다는것에 주목해야하며, supervised learning 방법과 유사한 개념을 만드는 중요한 요소입니다. 학습을 위한 미분 값은 아래와 같이 표현됩니다.  
+![image](https://user-images.githubusercontent.com/40893452/44392782-fbd72780-a56d-11e8-8abd-711bcce51c3b.png)  
+
+이 논문에서 제시하는 알고리즘은 다음과 같은 특징을 가집니다.  
+1. model-free : 이 모델은 환경정보로부터 직접적으로 task를 해결하는 RL 입니다.  
+2. off-policy : greedy strategy 에 대해서 학습하며, state space의 충분한 탐색을 보장하는 "behavior distribution"을 따라서 학습한다고 가정합니다.  
+
+
 
 
 
