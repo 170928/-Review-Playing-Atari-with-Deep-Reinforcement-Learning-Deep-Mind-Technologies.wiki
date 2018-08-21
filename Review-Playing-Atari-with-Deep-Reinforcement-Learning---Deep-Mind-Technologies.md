@@ -67,6 +67,8 @@ Q-network는 iteration i 마다 변화하는 loss function ![image](https://user
 1. model-free : 이 모델은 환경정보로부터 직접적으로 task를 해결하는 RL 입니다.  
 2. off-policy : greedy strategy 에 대해서 학습하며, state space의 충분한 탐색을 보장하는 "behavior distribution"을 따라서 학습한다고 가정합니다.  
 
+## Deep Reinforcement Learning
+Tesauro's TD-Gammon architecture가 이 논문에서 제안하는 구조의 시작 점이 되었다.
 
 
 
