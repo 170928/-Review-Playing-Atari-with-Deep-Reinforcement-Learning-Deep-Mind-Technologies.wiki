@@ -85,6 +85,13 @@ Sampling된 episode를 기반으로 "e-greedy policy"를 적용합니다.
 Off-policy에서 "experience replay"가 이루어지며, 이는 sample을 생산해내는 parameter와 current parameter가 다른 것을 의미합니다.  
 
 ## Preprocessing and Model Architecture
+기본 Atari game은 210x160 pixel image 이며 128 color palette에서 이루어집니다. 
+이 논문에서는 input dimensionality를 줄이기 위해서 preprocessing을 진행합니다.  
+"Raw frame"들은 우선 RGB 표현을 "Gray-scale"로 변환합니다. 그리고 "down-sampling"으로 110x84 pixel image로 변환합니다.  
+그리고 최종적으로 input은 84x84의 playing area를 잘라낸 형태로 정해집니다.  
+> 이는 CNN 2D 구조를 활용하므로 input의 square 형태에 효과적인 적용을 위해서 84x84 형태로 input을 변형하였다고 합니다.  
+Algorithm 1의 phi function은 게임의 최근 "4 frame"을 위의 preprocessing을 적용합니다. 그리고 Q-function의 input으로 만들기 위해서 변환된 "4 frame"들을 쌓아 버립니다 (stacked).  
+
 
 
 
