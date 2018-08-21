@@ -47,6 +47,19 @@ optimal action-value function은 "Bellman equation"을 따릅니다.
 그러므로, 아래와 같이 정의할 수 있습니다.  
 ![](https://user-images.githubusercontent.com/40893452/44391597-3db29e80-a56b-11e8-9dfc-6d0110f98c73.png)  
 
+많은 RL algorithm들의 기본적인 아이디어는 action-value function을 "Bellman equation"을 통해서 평가 (estimate) 하는 것입니다. 이때 "Iterative update" 방식이 사용되며 다음과 같이 표현됩니다.  
+![image](https://user-images.githubusercontent.com/40893452/44391893-ed880c00-a56b-11e8-81d6-9568a6db7e45.png)  
+> i+1 step에서의 action value function은 i step 에서의 s와 a 가 알려졌을때의 action에 대한 기댓 값으로 업데이트 됩니다.  
+그러나, 이런 방법은 여러 sequence가 존재할 때 모든 sequence 마다 평가 (estimation)을 수행해야 한다는 점에서 "action value function"은 비 실용적입니다.  
+
+대신에, action-value function을 평가하기 위해서 "function approximator"를 사용하는 것이 일반적인 방법입니다. 이를 아래와 같이 표현할 수 있습니다.  
+![](https://user-images.githubusercontent.com/40893452/44392347-f4634e80-a56c-11e8-901e-04c33b3f125c.png)  
+강화학습 커뮤니티에서는 전통적으로 linear approximator를 사용하였지만 최근에는 neural network 와 같은 non-linear function approximator가 사용되고 있습니다. 
+
+Q-network는 iteration i 마다 변화하는 loss function ![image](https://user-images.githubusercontent.com/40893452/44392470-368c9000-a56d-11e8-9329-e662afe2176a.png)의 sequence 를 최소화 하는 방향으로 학습이 진행됩니다.  
+![image](https://user-images.githubusercontent.com/40893452/44392493-4b692380-a56d-11e8-9fc5-029ae520b619.png)  
+
+
 
 
 
