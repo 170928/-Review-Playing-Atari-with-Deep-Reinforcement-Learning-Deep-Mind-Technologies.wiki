@@ -90,6 +90,8 @@ Off-policy에서 "experience replay"가 이루어지며, 이는 sample을 생산
 "Raw frame"들은 우선 RGB 표현을 "Gray-scale"로 변환합니다. 그리고 "down-sampling"으로 110x84 pixel image로 변환합니다.  
 그리고 최종적으로 input은 84x84의 playing area를 잘라낸 형태로 정해집니다.  
 > 이는 CNN 2D 구조를 활용하므로 input의 square 형태에 효과적인 적용을 위해서 84x84 형태로 input을 변형하였다고 합니다.  
+![image](https://user-images.githubusercontent.com/40893452/44437402-202a1700-a5f5-11e8-8b71-133c30c6e8a3.png)  
+
 Algorithm 1의 phi function은 게임의 최근 "4 frame"을 위의 preprocessing을 적용합니다. 그리고 Q-function의 input으로 만들기 위해서 변환된 "4 frame"들을 쌓아 버립니다 (stacked).  
 
 model은 separate output unit (각각의 action에 대응) 을 가지게 하며, 단지 state 정보만이 neural network의 input으로 들어가도록 합니다. 그러므로, neural network의 output은 input state에 대응되는 action들에 대응되는 "predicted Q-value"가 됩니다.  
