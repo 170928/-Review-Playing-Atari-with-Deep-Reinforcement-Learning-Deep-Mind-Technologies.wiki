@@ -104,6 +104,9 @@ model은 separate output unit (각각의 action에 대응) 을 가지게 하며,
 4. 256 개의 unit으로 이루어진 fully-connected layer , ReLU 사용  
 5. output layer는 action 수만큼의 unit의 output을 가진 fully-connected layer  
 
+## Optimizer
+Adaptive learning rate method인 RMSProp method를 optimizer로 사용하였습니다.  
+
 ## Training and Stability
 RL에서 agent의 training의 진척도를 평가하는 것 또한 어려운 문제입니다.  
 1. evaluation metric으로써 "total reward"를 사용하며, episode동안 agent가 얻은 reward를 의미합니다.  
