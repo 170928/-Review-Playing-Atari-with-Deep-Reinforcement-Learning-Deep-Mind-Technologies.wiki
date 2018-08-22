@@ -110,6 +110,8 @@ RL에서 agent의 training의 진척도를 평가하는 것 또한 어려운 문
 average total reward metric은 매우 noisy한 형태를 보입니다. 이유는 neural network의 parameter가 조금의 변화를 보여도 policy에 따라서 방문하게 되는 state의 distribution이 매우 크게 변할 수 있기 때문입니다.  
 2. "policy's estimated action-value function Q"를 evaluation metric으로 사용합니다.  
 이 값은 주어진 state에서 policy를 따랐을 때 얻게되는 agent의 discounted reward의 추정치를 의미합니다. 이 값은 "total reward"보다는 안정적인 변화를 보여줍니다.  
+![image](https://user-images.githubusercontent.com/40893452/44437418-320bba00-a5f5-11e8-876a-8215b6b13ac2.png)  
+
 
 ## Review
 Deep Mind 팀에서 발표한 DQN 논문입니다. 이 논문에서는 replay memory를 통해서 학습 과정에서의 experience sample들의 correlation을 제거하여 학습을 효과적으로 편향성을 줄이면서 학습할 수 있는 방법을 제안 하였습니다. 그 뿐 아니라, input으로 state들 만이 주어질 수 있도록 하는 neural network가 적용되는 강화학습 알고리즘을 제안하므로써 새로운 Reinforcement learning architecture의 가능성을 제시합니다.
